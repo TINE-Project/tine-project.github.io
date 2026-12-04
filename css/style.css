@@ -1215,3 +1215,56 @@ body * {
   box-shadow: 20px 20px 50px gray;
   margin : auto;
 }
+
+/* ── Back to top ────────────────────────────────────────────────── */
+#back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 2px solid var(--mmu-blue);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--transition), visibility var(--transition),
+    transform var(--transition), background var(--transition);
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background: var(--cool-100);
+}
+
+#back-to-top:focus-visible {
+  outline: 3px solid var(--mmu-dark);
+  outline-offset: 3px;
+}
+
+#back-to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #000;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 740px) {
+  #back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}

@@ -111,3 +111,35 @@
   document.head.appendChild(style);
 
 })();
+
+/* ── Back to top ────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  const button = document.createElement('button');
+  button.id = 'back-to-top';
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Back to top');
+  button.setAttribute('aria-hidden', 'true');
+  button.tabIndex = -1;
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(button);
+
+  function updateVisibility() {
+    const visible = window.scrollY > 400 || button === document.activeElement;
+    button.classList.toggle('is-visible', visible);
+    button.setAttribute('aria-hidden', String(!visible));
+    button.tabIndex = visible ? 0 : -1;
+  }
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  button.addEventListener('blur', updateVisibility);
+  button.addEventListener('click', () => {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+  });
+
+  updateVisibility();
+})();
